@@ -247,12 +247,12 @@ if (!supabaseUrl || !supabaseKey) {
     showSession(session)
   })
 
-  const { data, error } = await supabase.auth.getSession()
-
-  if (error) {
-    authMessage.textContent =
-      'No pudimos comprobar tu sesión.'
-  } else {
-    showSession(data.session)
-  }
+    supabase.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      authMessage.textContent =
+        'No pudimos comprobar tu sesión.'
+    } else {
+      showSession(data.session)
+    }
+  })
 }
